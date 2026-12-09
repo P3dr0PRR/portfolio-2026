@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/animations.css";
 
 @theme {
   --color-primary: var(--color-sky-700);
@@ -37,4 +38,8 @@
 
 @utility sidebar-link {
   @apply flex flex-row items-center gap-3 rounded bg-link p-2 text-base text-black transition duration-200 hover:scale-105 aria-[current=page]:bg-link-active aria-[current=page]:text-white;
+}
+
+@utility hover-line {
+  @apply relative overflow-hidden after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-gray-800 after:transition-transform after:duration-700 hover:after:scale-x-100;
 }

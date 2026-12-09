@@ -22,7 +22,7 @@ export function Sidebar() {
                 </div>
                 <nav className="flex gap-4 px-4 md:hidden">
                     {socialItems.map(({ label, url, icon }) => (
-                        <a key={url} className="mobile-sidebar-link" href={url} target="_blank" rel="noreferrer">
+                        <a key={url} className="mobile-sidebar-link " href={url} target="_blank" rel="noreferrer">
                             <i className={`fa-brands ${icon} text-xl`} aria-hidden="true"></i>
                             {label}
                         </a>
@@ -33,7 +33,7 @@ export function Sidebar() {
             <div className="flex flex-col flex-1 justify-between gap-4 min-h-0 overflow-y-auto">
                 <nav className="hidden flex-col gap-2 p-4 md:flex">
                     {navigationItems.map(({ label, path, icon }) => (
-                        <NavLink key={path} className="sidebar-link" to={path}>
+                        <NavLink key={path} className="sidebar-link hover-line" to={path}>
                             <i className={`fa-solid ${icon} text-xl`} aria-hidden="true"></i>
                             {label}
                         </NavLink>
