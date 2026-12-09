@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--color-sky-700);
+  --color-surface: var(--color-gray-300);
+  --color-line: var(--color-gray-400);
+  --color-muted: var(--color-gray-600);
+  --color-link: var(--color-gray-400);
+  --color-link-active: var(--color-gray-500);
+}
+
+@layer base {
+  html {
+    @apply motion-safe:scroll-smooth;
+  }
+
+  body {
+    @apply bg-gray-100 text-gray-900 antialiased;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  ::selection {
+    @apply bg-primary text-white;
+  }
+}
+
+@utility mobile-sidebar-link {
+  @apply flex flex-col items-center gap-1 py-2 text-xs text-black focus:bg-link-active focus:text-white;
+}
+
+@utility sidebar-link {
+  @apply flex flex-row items-center gap-3 rounded bg-link p-2 text-base text-black transition duration-200 hover:scale-105 focus:bg-link-active focus:text-white;
+}
