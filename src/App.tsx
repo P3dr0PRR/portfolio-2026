@@ -1,11 +1,21 @@
+import { Route, Routes } from "react-router";
 import { Sidebar } from "./components/Sidebar";
+import { About } from "./pages/About";
+import { Experience } from "./pages/Experience";
+import { Overview } from "./pages/Overview";
+import { Projects } from "./pages/Projects";
 
 function App() {
   return (
     <div className="min-h-screen md:grid md:grid-cols-[16rem_1fr]">
       <Sidebar />
       <main className="p-4 pb-20 md:p-8">
-        <h1 className="text-3xl font-bold text-blue-500">Tailwind funcionando</h1>
+        <Routes>
+          <Route path="/" element={<Overview />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/experience" element={<Experience />} />
+        </Routes>
       </main>
     </div>
   )
