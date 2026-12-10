@@ -30,6 +30,14 @@
   ::selection {
     @apply bg-primary text-white;
   }
+
+  section {
+    @apply flex flex-col items-center gap-4 p-8;
+  }
+
+  h1 {
+    @apply font-bold italic text-center text-primary;
+  }
 }
 
 @utility mobile-sidebar-link {
@@ -42,4 +50,7 @@
 
 @utility hover-line {
   @apply relative overflow-hidden after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-gray-800 after:transition-transform after:duration-700 hover:after:scale-x-100;
+}
+@utility border-step {
+  @apply border border-gray-400;
 }
