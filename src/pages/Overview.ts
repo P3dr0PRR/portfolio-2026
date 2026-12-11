@@ -22,5 +22,5 @@ export function getReleaseStepState(
 export const DataOfMilestone = [
     {date: "Dec 2026", description: "Rebuilt this portfolio from scratch"},
     {date: "Nov 2026", description: "Promoted to mid-level developer"},
-    {date: "Nov 2026", description: "Started my journey as a software developer"}
+    {date: "Nov 2025", description: "Started my journey as a software developer"}
 ];

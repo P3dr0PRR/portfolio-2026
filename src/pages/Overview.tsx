@@ -28,12 +28,12 @@ export function Overview() {
         </div>
 
         <div className="border border-step">
-          <div className=" w-full px-4 py-10 flex items-center justify-between">
+          <div className=" w-full px-4 pt-8 flex items-center justify-between">
             <span className="size-4 rounded-full bg-primary"></span>
             <span className="h-0.5 flex-1 bg-line"></span>
             <span className="size-4 rounded-full border-4 border-primary"></span>
           </div>
-          <dl className="flex justify-between gap-6 p-4">
+          <dl className="flex justify-between gap-6 px-4 pt-3 pb-8">
             <div className="text-left">
               <dt className="text-muted">Based in</dt>
               <dd className="text-lg font-bold md:text-2xl">
@@ -57,8 +57,8 @@ export function Overview() {
 
       <div className="flex flex-col w-full border-step">
         <div className="flex items-center justify-between py-2 px-4 bg-surface border-step">
-          <h2 className="font-bold">Next Project</h2>
-          <p className="bg-white text-sky-700 border-2 border-sky-700 px-2 rounded-md transition-all hover:scale-105">
+          <h2 className="font-bold">Next project</h2>
+          <p className="bg-white text-primary border-2 border-primary px-2 rounded-md transition-all hover:scale-105">
             In progress
           </p>
         </div>
@@ -84,7 +84,7 @@ export function Overview() {
                 <div className="flex items-center">
                   <span
                     className={`size-4 shrink-0 rounded-full border-4 border-primary ${
-                      state.isReached ? "bg-primary" : "bg-line"
+                      state.isReached ? "bg-primary" : ""
                     }`}
                   />
 
@@ -107,9 +107,9 @@ export function Overview() {
           })}
         </ol>
 
-        <dl className="flex items-center justify-between p-4 bg-surface border-step mt-4">
-          <dt className="text-muted">Build with</dt>
-          <dd className="font-bold">...</dd>
+        <dl className="flex items-center justify-between p-4 bg-surface border-step">
+          <dt className="text-muted">Built with</dt>
+          <dd className="font-bold">Next.js, NestJS, Prisma, PostgreSQL</dd>
         </dl>
       </div>
 
@@ -119,14 +119,20 @@ export function Overview() {
           <i className="fa-solid fa-trophy text-xl" aria-hidden="true"></i>
         </div>
 
-        {DataOfMilestone.map((milestone) => (
+        {DataOfMilestone.map((milestone, index) => (
           <div
-            key={milestone.date}
+            key={milestone.description}
             className="flex gap-4 p-4 border-step items-center"
           >
-            <span className="size-4 rounded-full bg-primary"></span>
+            <span
+              className={`size-4 shrink-0 rounded-full border-4 border-primary ${
+                index === 0 ? "bg-primary" : ""
+              }`}
+            />
             <dl className="flex gap-2">
-              <dt className="text font-bold">{milestone.date}</dt>
+              <dt className="shrink-0 font-bold whitespace-nowrap">
+                {milestone.date}
+              </dt>
               <dd className="text-muted">{milestone.description}</dd>
             </dl>
           </div>

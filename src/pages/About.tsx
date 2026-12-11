@@ -1,3 +1,5 @@
 export function About() {
-    return <h1 className="text-3xl font-bold">About</h1>
+  return (
+    <h2 className="text-3xl text-pink-700 text-center font-bold">About</h2>
+  );
 }
