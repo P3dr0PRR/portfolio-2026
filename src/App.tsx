@@ -1,9 +1,9 @@
 import { Route, Routes } from "react-router";
-import { Sidebar } from "./components/Sidebar";
 import { About } from "./pages/About";
 import { Experience } from "./pages/Experience";
-import { Overview } from "./pages/Overview";
 import { Projects } from "./pages/Projects";
+import { Overview } from "./pages/Overview.tsx";
+import { Sidebar } from "./components/Sidebar.tsx";
 
 function App() {
   return (
@@ -18,7 +18,7 @@ function App() {
         </Routes>
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

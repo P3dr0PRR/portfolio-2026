@@ -1,8 +1,15 @@
+import {
+  getReleaseStepState,
+  releaseSteps,
+  currentStepIndex,
+  DataOfMilestone,
+} from "./Overview.ts";
+
 export function Overview() {
   return (
-    <section className="mx-auto flex max-w-5xl flex-col gap-10 px-0 py-4 text-left md:gap-14 md:py-12">
+    <section className="mx-auto flex max-w-5xl flex-col gap-10 px-0 py-4 md:gap-14 md:py-12">
       <div className="flex flex-col gap-5 justify-center items-center">
-        <h1 className="max-w-4xl text-3xl font-bold text-balance text-primary italic md:text-5xl md:leading-tight">
+        <h1 className="max-w-4xl text-center text-3xl font-bold text-balance text-primary italic md:text-5xl md:leading-tight">
           I build and run the internal systems companies work in every day
         </h1>
 
@@ -12,24 +19,22 @@ export function Overview() {
           employees. Based in Brazil, moving to Dublin in 2027.
         </p>
       </div>
-
-      {/* <div className="overflow-hidden rounded border border-line">
-        <div className="flex items-center justify-between gap-4 border-b border-line bg-surface px-5 py-3 md:px-8">
-          <h2 className="text-xl font-bold">Status</h2>
-          <p className="rounded bg-primary px-3 py-1 font-bold text-white">
+      <div className="flex flex-col w-full border-step">
+        <div className="flex items-center justify-between py-2 px-4 bg-surface border-step">
+          <h2 className="font-bold">Status</h2>
+          <p className="bg-primary text-white px-3 py-1 rounded-md transition-all hover:scale-105">
             Open to work
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 px-5 py-8 md:px-8 md:py-10">
-          <div className="flex items-center" aria-hidden="true">
+        <div className="border border-step">
+          <div className=" w-full px-4 py-10 flex items-center justify-between">
             <span className="size-4 rounded-full bg-primary"></span>
             <span className="h-0.5 flex-1 bg-line"></span>
             <span className="size-4 rounded-full border-4 border-primary"></span>
           </div>
-
-          <dl className="flex justify-between gap-6">
-            <div>
+          <dl className="flex justify-between gap-6 p-4">
+            <div className="text-left">
               <dt className="text-muted">Based in</dt>
               <dd className="text-lg font-bold md:text-2xl">
                 Uberlândia, Brazil
@@ -44,46 +49,88 @@ export function Overview() {
           </dl>
         </div>
 
-        <dl className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-line px-5 py-4 md:px-8">
+        <dl className="flex items-center justify-between p-4 bg-surface border-step">
           <dt className="text-muted">Studying for</dt>
-          <dd className="text-lg font-bold">Microsoft SC-900</dd>
+          <dd className="font-bold">Microsoft SC-900</dd>
         </dl>
-      </div> */}
+      </div>
 
-      <div className="flex flex-col w-full">
-        <div className="flex justify-between py-2 px-4 bg-surface border-step">
-          <h3 className="font-bold">Status</h3>
-          <h3 className="bg-primary text-white px-3 py-1 rounded-md">
-            Open to work
-          </h3>
+      <div className="flex flex-col w-full border-step">
+        <div className="flex items-center justify-between py-2 px-4 bg-surface border-step">
+          <h2 className="font-bold">Next Project</h2>
+          <p className="bg-white text-sky-700 border-2 border-sky-700 px-2 rounded-md transition-all hover:scale-105">
+            In progress
+          </p>
         </div>
 
-        <div className="border border-step">
-          <div className=" w-full p-10 flex items-center justify-between">
+        <div className="border border-step flex flex-col gap-4 p-4">
+          <p className="text-lg font-bold md:text-2xl">Permit Watch</p>
+          <p className="text-muted">
+            Helps companies in Ireland keep track of their employees'
+            immigration permissions, so no one misses an expiry date.
+          </p>
+        </div>
+
+        <ol className="grid grid-cols-[repeat(3,1fr)_auto] p-4 border-step">
+          {releaseSteps.map((step, index) => {
+            const state = getReleaseStepState(
+              index,
+              currentStepIndex,
+              releaseSteps.length,
+            );
+
+            return (
+              <li key={step} className="flex flex-col gap-3">
+                <div className="flex items-center">
+                  <span
+                    className={`size-4 shrink-0 rounded-full border-4 border-primary ${
+                      state.isReached ? "bg-primary" : "bg-line"
+                    }`}
+                  />
+
+                  {!state.isLastStep && (
+                    <span
+                      className={`h-0.5 flex-1 ${
+                        state.isReached && !state.isCurrent
+                          ? "bg-primary"
+                          : "bg-line"
+                      }`}
+                    />
+                  )}
+                </div>
+
+                <span className={state.isCurrent ? "font-bold" : "text-muted"}>
+                  {step}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+
+        <dl className="flex items-center justify-between p-4 bg-surface border-step mt-4">
+          <dt className="text-muted">Build with</dt>
+          <dd className="font-bold">...</dd>
+        </dl>
+      </div>
+
+      <div className="flex flex-col w-full border-step">
+        <div className="flex items-center w-full py-2 px-4 gap-4 bg-surface border-step">
+          <h2 className="font-bold">Milestones</h2>
+          <i className="fa-solid fa-trophy text-xl" aria-hidden="true"></i>
+        </div>
+
+        {DataOfMilestone.map((milestone) => (
+          <div
+            key={milestone.date}
+            className="flex gap-4 p-4 border-step items-center"
+          >
             <span className="size-4 rounded-full bg-primary"></span>
-            <span className="h-0.5 flex-1 bg-line"></span>
-            <span className="size-4 rounded-full border-4 border-primary"></span>
+            <dl className="flex gap-2">
+              <dt className="text font-bold">{milestone.date}</dt>
+              <dd className="text-muted">{milestone.description}</dd>
+            </dl>
           </div>
-          <div className="flex justify-between gap-6 px-10 py-4">
-            <div className="text-left">
-              <dt className="text-muted">Based in</dt>
-              <dd className="text-lg font-bold md:text-2xl">
-                Uberlândia, Brazil
-              </dd>
-            </div>
-            <div className="text-right">
-              <dt className="text-muted">Next stop</dt>
-              <dd className="text-lg font-bold md:text-2xl">
-                Dublin, Ireland, May 2027
-              </dd>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex justify-between p-4 bg-surface border-step">
-          <h3 className="text-muted">Studying for</h3>
-          <h3 className="font-bold">Microsoft SC-900</h3>
-        </div>
+        ))}
       </div>
     </section>
   );
