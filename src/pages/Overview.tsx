@@ -8,7 +8,7 @@ import {
 export function Overview() {
   return (
     <section className="mx-auto flex max-w-5xl flex-col gap-10 px-0 py-4 md:gap-14 md:py-12">
-      <div className="flex flex-col gap-5 justify-center items-center">
+      {/* <div className="flex flex-col gap-5 justify-center items-center">
         <h1 className="max-w-4xl text-center text-3xl font-bold text-balance text-primary italic md:text-5xl md:leading-tight">
           I build and run the internal systems companies work in every day
         </h1>
@@ -137,7 +137,7 @@ export function Overview() {
             </dl>
           </div>
         ))}
-      </div>
+      </div> */}
     </section>
   );
 }

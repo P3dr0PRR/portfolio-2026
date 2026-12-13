@@ -18,7 +18,7 @@ export function Sidebar() {
               target="_blank"
               rel="noreferrer"
             >
-              <i className={`fa-brands ${icon} text-xl`} aria-hidden="true"></i>
+              <i className={`fa-brands ${icon} text-xl`} aria-hidden="true" />
               {label}
             </a>
           ))}
@@ -27,9 +27,9 @@ export function Sidebar() {
 
       <div className="flex flex-col flex-1 justify-between gap-4 min-h-0 overflow-y-auto">
         <nav className="hidden flex-col gap-2 p-4 md:flex">
-          {navigationItems.map(({ label, path, icon }) => (
+          {navigationItems.map(({ label, path, icon: Icon }) => (
             <NavLink key={path} className="sidebar-link hover-line" to={path}>
-              <i className={`fa-solid ${icon} text-xl`} aria-hidden="true"></i>
+              <Icon size={20} aria-hidden="true" />
               {label}
             </NavLink>
           ))}
@@ -38,25 +38,41 @@ export function Sidebar() {
           {socialItems.map(({ label, url, icon }) => (
             <a
               key={url}
-              className="sidebar-link"
+              className="sidebar-link bg-slate-400/60 shadow-2xl"
               href={url}
               target="_blank"
               rel="noreferrer"
             >
-              <i className={`fa-brands ${icon} text-xl`} aria-hidden="true"></i>
+              <i className={`fa-brands ${icon} text-xl`} aria-hidden="true" />
               {label}
             </a>
           ))}
         </nav>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 grid grid-cols-4 bg-link text-black md:hidden">
-        {navigationItems.map(({ label, path, icon }) => (
+      <nav className="fixed inset-x-0 bottom-0 grid grid-cols-5 bg-link text-black md:hidden ">
+        {navigationItems.map(({ label, path, icon: Icon }) => (
           <NavLink key={path} className="mobile-sidebar-link" to={path}>
-            <i className={`fa-solid ${icon} text-xl`} aria-hidden="true"></i>
+            <Icon size={20} aria-hidden="true" />
             {label}
           </NavLink>
         ))}
+      </nav>
+
+      <nav className="hidden flex-col gap-2 p-4 text-sm text-muted md:flex items-center">
+        <a
+          href=""
+          target="_blank"
+          rel="noreferrer"
+          className="text-primary sidebar-link"
+        >
+          Source code of this site
+        </a>
+        <p className="text-center text-muted">
+          {" "}
+          &copy; {new Date().getFullYear()} Pedro Paulo/portifolio-2026. All
+          rights reserved.
+        </p>
       </nav>
     </aside>
   );
