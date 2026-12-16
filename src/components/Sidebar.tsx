@@ -7,7 +7,7 @@ export function Sidebar() {
       <div className="flex items-center justify-between px-2">
         <div className="flex flex-col items-start p-6">
           <h2 className="text-xl italic font-bold text-primary">Pedro Paulo</h2>
-          <p className="text-base text-muted">Full-Stack Developer</p>
+          <p className="text-base">Full-Stack Developer</p>
         </div>
         <nav className="flex gap-4 px-4 md:hidden">
           {socialItems.map(({ label, url, icon }) => (
