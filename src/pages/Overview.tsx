@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, Check, Copy } from "lucide-react";
 import {
   bio,
   ProjectBio,
@@ -12,6 +11,8 @@ import {
   aboutMe,
   metrics,
   whatIDo,
+  overviewIcons,
+  type CopiedFeedbackTimeoutId,
 } from "./Overview.ts";
 
 const copiedFeedbackDurationInMs = 2000;
@@ -19,7 +20,7 @@ const [emailUser, emailDomain] = contactEmail.split("@");
 
 export function Overview() {
   const [isEmailCopied, setIsEmailCopied] = useState(false);
-  const copiedFeedbackTimeout = useRef<number | undefined>(undefined);
+  const copiedFeedbackTimeout = useRef<CopiedFeedbackTimeoutId>(undefined);
 
   useEffect(() => {
     return () => window.clearTimeout(copiedFeedbackTimeout.current);
@@ -99,9 +100,9 @@ export function Overview() {
               className="copy-button"
             >
               {isEmailCopied ? (
-                <Check size={16} aria-hidden="true" />
+                <overviewIcons.emailCopied size={16} aria-hidden="true" />
               ) : (
-                <Copy size={16} aria-hidden="true" />
+                <overviewIcons.copyEmail size={16} aria-hidden="true" />
               )}
               <span aria-live="polite">
                 {isEmailCopied ? "Copied" : "Copy"}
@@ -114,7 +115,7 @@ export function Overview() {
             download={cvFile.downloadName}
             className="primary-button"
           >
-            <ArrowDownToLine size={16} aria-hidden="true" />
+            <overviewIcons.downloadCv size={16} aria-hidden="true" />
             Download CV (PDF)
           </a>
         </div>
@@ -200,7 +201,7 @@ export function Overview() {
                       <td className="numbers-cell">
                         {metric.isHighlighted ? (
                           <span className="flex gap-1.5 font-semibold text-green-700">
-                            <Check
+                            <overviewIcons.highlightedMetric
                               size={16}
                               aria-hidden="true"
                               className="mt-0.5 shrink-0"

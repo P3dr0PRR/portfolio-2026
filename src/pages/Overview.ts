@@ -1,4 +1,13 @@
-import { ArrowDownToLine, Copy, Check, Monitor, Server, ShieldCheck } from "lucide-react";
+import { ArrowDownToLine, Check, Copy, Monitor, Server, ShieldCheck } from "lucide-react";
+
+export type CopiedFeedbackTimeoutId = number | undefined;
+
+export const overviewIcons = {
+  copyEmail: Copy,
+  emailCopied: Check,
+  downloadCv: ArrowDownToLine,
+  highlightedMetric: Check,
+} as const;
 
 export const lastUpdated = "Dec 2026";
 
@@ -33,15 +42,15 @@ export const stacks = [
 export const OverviewHeader = [
   { About: "Dublin 2027"},
   { About: "Work Authorization:", When:"Stamp 2 from may 2027" },
-  { About: "Transplant sponsorship" }, 
+  { About: "Transplant sponsorship" },
 ];
 
 export const Stacks = [
   { Stack: "TypeScript"},
   { Stack: "React"},
-  { Stack: "Next.js"}, 
-  { Stack: "Node.js"}, 
-  { Stack: "NestJS"}, 
+  { Stack: "Next.js"},
+  { Stack: "Node.js"},
+  { Stack: "NestJS"},
   { Stack: "Prisma"}
 ];
 
