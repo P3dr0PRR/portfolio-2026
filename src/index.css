@@ -3,15 +3,19 @@
 
 @theme {
   --color-primary: var(--color-sky-700);
-  --color-status-span: var(--color-green-800);
-  --color-bg-status: var(--color-green-200);
+
+  --color-card: var(--color-white);
+  --color-card-project: var(--color-sky-100);
   --color-surface: var(--color-gray-200);
-  --color-line: var(--color-gray-400);
-  --color-muted: var(--color-gray-500);
+
   --color-link-active: var(--color-white);
-  --color-bg-cards: var(--color-white);
-  --color-project-card: var(--color-sky-100);
-  --color-mobile-nav: var;
+  --color-muted: var(--color-gray-500);
+
+  --color-line-step: var(--color-gray-300);
+  --color-line: var(--color-gray-400);
+
+  --color-status: var(--color-green-200);
+  --color-status-foreground: var(--color-green-800);
 }
 
 @layer base {
@@ -56,10 +60,6 @@
   @apply relative overflow-hidden after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-blue-700 after:transition-transform after:duration-200 hover:after:scale-x-100;
 }
 
-@utility border-step {
-  @apply border border-gray-400;
-}
-
 @utility stacks {
   @apply rounded-lg border border-blue-300 bg-blue-100 px-3 py-1.5 text-sm font-semibold text-primary;
 }
@@ -85,7 +85,7 @@
   @apply text-orange-700 bg-orange-100 p-2 rounded-full;
 }
 @utility numbers-box {
-  @apply overflow-x-auto rounded-xl border border-gray-300 bg-bg-cards;
+  @apply overflow-x-auto rounded-xl border border-line-step bg-card;
 }
 
 @utility numbers-table {

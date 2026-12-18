@@ -6,7 +6,6 @@ import {
   cvFile,
   lastUpdated,
   stacks,
-  statusItems,
   featuredProject,
   aboutMe,
   metrics,
@@ -14,6 +13,8 @@ import {
   overviewIcons,
   type CopiedFeedbackTimeoutId,
 } from "./Overview.ts";
+
+import { Header } from "../../components/header.tsx";
 
 const copiedFeedbackDurationInMs = 2000;
 const [emailUser, emailDomain] = contactEmail.split("@");
@@ -47,24 +48,7 @@ export function Overview() {
         <p className="text-sm text-muted">Last updated {lastUpdated}</p>
       </header>
 
-      <div className="flex flex-col gap-3 rounded-xl border-step bg-bg-cards p-3 lg:flex-row lg:items-center lg:gap-6 lg:px-4">
-        <p className="inline-flex items-center gap-2 self-start whitespace-nowrap rounded-full bg-bg-status px-3 py-1 font-bold text-green-800 lg:self-auto">
-          <span
-            aria-hidden="true"
-            className="size-2 rounded-full bg-status-span"
-          />
-          Open to work
-        </p>
-
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 sm:flex-row sm:flex-wrap sm:gap-x-8">
-          {statusItems.map((statusItem) => (
-            <li key={statusItem.text}>
-              {statusItem.text}{" "}
-              <span className="font-bold">{statusItem.highlight}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Header />
 
       <div className="flex flex-col gap-8 xl:flex-row xl:items-start xl:gap-10">
         <div className="flex min-w-0 flex-1 flex-col gap-5">
@@ -72,7 +56,7 @@ export function Overview() {
             Pedro Paulo
           </h2>
 
-          <p className="max-w-2xl text-base text-pretty md:text-lg">{bio}</p>
+          <p className="max-w-2xl text-pretty md:text-lg">{bio}</p>
 
           <div className="flex flex-col gap-2">
             <p className="font-semibold text-muted">Stack</p>
@@ -89,7 +73,7 @@ export function Overview() {
         <div className="flex w-full flex-col gap-2 md:max-w-md xl:w-96 xl:shrink-0">
           <p className="font-semibold text-muted">Contact</p>
 
-          <div className="flex items-center gap-2 rounded-xl border-step bg-bg-cards py-1.5 pr-1.5 pl-3">
+          <div className="flex items-center gap-2 rounded-xl border border-line-step bg-card py-1.5 pr-1.5 pl-3">
             <span className="min-w-0 flex-1 text-sm text-muted">
               {emailUser}@<wbr />
               {emailDomain}
@@ -229,7 +213,7 @@ export function Overview() {
           {whatIDo.map((workArea) => (
             <div
               key={workArea.area}
-              className="flex flex-1 flex-col gap-2 bg-bg-cards p-5"
+              className="flex flex-1 flex-col gap-2 bg-card p-5"
             >
               <div className="flex items-start gap-2 text-primary">
                 <workArea.icon size={20} aria-hidden="true" />

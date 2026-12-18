@@ -50,7 +50,7 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 grid grid-cols-5 bg-link text-black md:hidden bg-surface border-t border-line">
+      <nav className="fixed inset-x-0 bottom-0 grid grid-cols-5 bg-link-active text-black md:hidden bg-surface border-t border-line">
         {navigationItems.map(({ label, path, icon: Icon }) => (
           <NavLink key={path} className="mobile-sidebar-link" to={path}>
             <Icon size={20} aria-hidden="true" />
