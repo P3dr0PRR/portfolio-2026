@@ -1,8 +1,8 @@
 import { Route, Routes } from "react-router";
-import { About } from "./pages/About";
+import { About } from "./pages/About/About.tsx";
 import { Experience } from "./pages/Experience";
 import { Projects } from "./pages/Projects";
-import { Overview } from "./pages/Overview.tsx";
+import { Overview } from "./pages/Overview/Overview.tsx";
 import { Sidebar } from "./components/Sidebar.tsx";
 import { Education } from "./pages/Education.tsx";
 
