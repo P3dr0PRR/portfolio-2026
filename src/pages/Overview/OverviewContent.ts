@@ -21,7 +21,7 @@ export const cvFile = {
 export const bio =
   "Full-stack developer working with React, Next.js and NestJS. I'm the only developer on a workplace safety platform used by 5,000+ employees, each with their own login. Based in Brazil, moving to Dublin in 2027.";
 
-  export const ProjectBio =
+  export const projectBio =
   "A workplace safety platform that issues certificates to employees, visitors and visiting drivers, with five account roles: super admin, admin, employee, visitor and driver. I'm the only developer, building and running it end to end for 5,000+ users, each with their own login."
 
 export const statusItems = [
@@ -37,22 +37,7 @@ export const stacks = [
   "Node.js",
   "NestJS",
   "Prisma",
-] as const;
-
-export const OverviewHeader = [
-  { About: "Dublin 2027"},
-  { About: "Work Authorization:", When:"Stamp 2 from may 2027" },
-  { About: "Transplant sponsorship" },
-];
-
-export const Stacks = [
-  { Stack: "TypeScript"},
-  { Stack: "React"},
-  { Stack: "Next.js"},
-  { Stack: "Node.js"},
-  { Stack: "NestJS"},
-  { Stack: "Prisma"}
-];
+]
 
 export const featuredProject = {
   label: "Current work · Full-stack developer",

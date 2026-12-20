@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   bio,
-  ProjectBio,
+  projectBio,
   contactEmail,
   cvFile,
   lastUpdated,
@@ -60,13 +60,11 @@ export function Overview() {
 
           <div className="flex flex-col gap-2">
             <p className="font-semibold text-muted">Stack</p>
-            <ul className="flex flex-wrap gap-2">
-              {stacks.map((stack) => (
-                <li key={stack} className="stacks">
-                  {stack}
-                </li>
-              ))}
-            </ul>
+            {stacks.map((stack) => (
+              <li key={stack} className="stacks">
+                {stack}
+              </li>
+            ))}
           </div>
         </div>
 
@@ -114,7 +112,7 @@ export function Overview() {
           />
           <p className="project-status">Current work</p>
           <h3 className="titles">Safety Induction Platform</h3>
-          <p className="text-muted">{ProjectBio}</p>
+          <p className="text-muted">{projectBio}</p>
           <dl className="flex flex-col gap-1.5">
             {featuredProject.details.map((detail) => (
               <div key={detail.topic} className="flex gap-2">
