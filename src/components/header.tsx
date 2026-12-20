@@ -1,4 +1,4 @@
-import { statusItems } from "./header.ts";
+import { statusItems } from "./headerContent.ts";
 
 export function Header() {
   return (

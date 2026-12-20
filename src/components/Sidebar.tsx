@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { navigationItems, socialItems } from "./Sidebar";
+import { navigationItems, socialItems } from "./SidebarContent";
 
 export function Sidebar() {
   return (

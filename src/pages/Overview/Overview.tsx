@@ -12,7 +12,7 @@ import {
   whatIDo,
   overviewIcons,
   type CopiedFeedbackTimeoutId,
-} from "./Overview.ts";
+} from "./OverviewContent.ts";
 
 import { Header } from "../../components/header.tsx";
 
@@ -107,7 +107,7 @@ export function Overview() {
 
       <hr className="divisor" />
       <div className="flex flex-col gap-8 xl:flex-row-reverse xl:items-stretch xl:gap-10">
-        <article className="flex flex-col gap-3 rounded-xl bg-project-card p-5 xl:w-2/5">
+        <article className="flex flex-col gap-3 rounded-xl bg-card-project p-5 xl:w-2/5">
           <img
             src="/projects/Enterprise-diagram.jpeg"
             alt="Enterprise diagram"

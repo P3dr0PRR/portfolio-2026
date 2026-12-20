@@ -1,6 +1,12 @@
-import { lastUpdated } from "../Overview/Overview.ts";
+import { lastUpdated } from "../Overview/OverviewContent.ts";
 import { Header } from "../../components/header.tsx";
-import { buildSrcSet, photoSizes, bio, shortDesc, details } from "./About.ts";
+import {
+  buildSrcSet,
+  photoSizes,
+  bio,
+  shortDesc,
+  details,
+} from "./AboutContent.ts";
 
 export function About() {
   return (
