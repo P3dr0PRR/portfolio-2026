@@ -16,7 +16,7 @@ export const contactEmail = "pedropaulo@interlinksistemas.com.br";
 export const cvFile = {
   path: "/CV/Pedro%20Paulo%20CV%20PT-br%20-%20Fullstack.pdf",
   downloadName: "Pedro-Paulo-Rocha-CV.pdf",
-} as const;
+};
 
 export const bio =
   "Full-stack developer working with React, Next.js and NestJS. I'm the only developer on a workplace safety platform used by 5,000+ employees, each with their own login. Based in Brazil, moving to Dublin in 2027.";
@@ -100,8 +100,10 @@ export const metrics = [
   },
 ];
 
-export const whatIDo = [
-  {
+export const whatIDo = {
+  title: "What I do",
+  what: [
+    {
     icon: Monitor,
     area: "Front end",
     description:
@@ -122,4 +124,5 @@ export const whatIDo = [
       "I control who can do what: each user only accesses what their role allows.",
     tools: "Access control, SC-900 (in progress)",
   },
-]
+  ],
+};

@@ -60,11 +60,13 @@ export function Overview() {
 
           <div className="flex flex-col gap-2">
             <p className="font-semibold text-muted">Stack</p>
-            {stacks.map((stack) => (
-              <li key={stack} className="stacks">
-                {stack}
-              </li>
-            ))}
+            <ul className="flex flex-wrap gap-2">
+              {stacks.map((stack) => (
+                <li key={stack} className="stacks">
+                  {stack}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -79,7 +81,7 @@ export function Overview() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="copy-button"
+              className="action-button"
             >
               {isEmailCopied ? (
                 <overviewIcons.emailCopied size={16} aria-hidden="true" />
@@ -206,9 +208,9 @@ export function Overview() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <h2 className="titles">What I do</h2>
+        <h2 className="titles">{whatIDo.title}</h2>
         <div className="flex flex-col gap-px overflow-hidden rounded-xl border border-gray-300 bg-gray-300 xl:flex-row">
-          {whatIDo.map((workArea) => (
+          {whatIDo.what.map((workArea) => (
             <div
               key={workArea.area}
               className="flex flex-1 flex-col gap-2 bg-card p-5"
@@ -225,6 +227,19 @@ export function Overview() {
           ))}
         </div>
       </div>
+      <footer className="hidden flex-col gap-2 p-4 text-sm text-muted md:flex items-center">
+        <a
+          href="https://github.com/P3dr0PRR/portfolio-2026"
+          target="_blank"
+          rel="noreferrer"
+          className="text-primary sidebar-link"
+        >
+          Source code of this site
+        </a>
+        <p className="text-center">
+          &copy; {new Date().getFullYear()} Pedro Paulo
+        </p>
+      </footer>
     </section>
   );
 }
