@@ -1,3 +1,6 @@
+import { Header } from "../../components/header.tsx";
+import { Footer } from "../../components/footer.tsx";
+
 import { useEffect, useRef, useState } from "react";
 import {
   bio,
@@ -13,9 +16,6 @@ import {
   overviewIcons,
   type CopiedFeedbackTimeoutId,
 } from "./OverviewContent.ts";
-
-import { Header } from "../../components/header.tsx";
-import { Footer } from "../../components/footer.tsx";
 
 const copiedFeedbackDurationInMs = 2000;
 const [emailUser, emailDomain] = contactEmail.split("@");

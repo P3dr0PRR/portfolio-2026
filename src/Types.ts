@@ -67,48 +67,49 @@ export type OverviewIcons = {
 };
 
 export type AboutWhy = {
-place: string;
-motive: string;
+  place: string;
+  motive: string;
 };
 
 export type AboutWhyDetails = string[];
 
 export type AboutWhyIBuild = {
-    title: string;
-    motive: string;
+  title: string;
+  motive: string;
 };
 
 export type AboutWhyLinks = {
-    label: string;
-    href: string;
-    external: boolean;
-    icon: string;
+  label: string;
+  href: string;
+  external: boolean;
+  icon: string;
 };
 
 export type AboutHowIWork = {
-    title: string;
-    how: string;
-    habits: AboutDetail[];
+  title: string;
+  how: string;
+  habits: AboutDetail[];
 };
 
-export type  AboutlanguagesSession = {
+export type AboutlanguagesSession = {
 
-title: string;
-motive: string;
+  title: string;
+  motive: string;
 
 };
 
 export type AboutLanguages = {
-    languagept: string;
-    levelpt: string;
-    language: string;
-    level: string;
+  languagept: string;
+  levelpt: string;
+  language: string;
+  level: string;
 }
 
 export type AboutLetsTalk = {
-    title: string;
-    phrase: string;
+  title: string;
+  phrase: string;
 }
+
 
 export type BuildSrcSet = (extension: string) => string;
 
