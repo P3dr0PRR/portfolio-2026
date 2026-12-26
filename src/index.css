@@ -56,6 +56,9 @@
 @utility sidebar-link {
   @apply flex flex-row items-center gap-3 rounded p-2 text-base text-black transition duration-200 hover:scale-110 aria-[current=page]:bg-link-active aria-[current=page]:text-blue-700;
 }
+@utility certificates-counter {
+  @apply inline-block w-min rounded-full bg-blue-700 px-5 py-3 text-center text-sm leading-tight text-white first-line:text-2xl first-line:font-bold;
+}
 
 @utility hover-line {
   @apply relative overflow-hidden after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-blue-700 after:transition-transform after:duration-200 hover:after:scale-x-100;
@@ -71,6 +74,10 @@
 
 @utility action-button {
   @apply flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg bg-blue-100 px-3 text-sm font-semibold text-primary transition-colors hover:bg-blue-200;
+}
+
+@utility view-button {
+  @apply flex min-h-11 shrink-0 items-center gap-1.5 border border-gray-300 rounded-lg bg-white px-3 text-sm font-semibold text-primary transition-colors hover:bg-blue-200;
 }
 
 @utility primary-button {

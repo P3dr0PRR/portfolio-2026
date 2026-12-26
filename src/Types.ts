@@ -110,6 +110,34 @@ export type AboutLetsTalk = {
   phrase: string;
 }
 
+export type EducationDegreeFact = {
+  label: string;
+  value: string;
+};
+export type EducationDegree = {
+  title: string;
+  level: string;
+  course: string;
+  description: string;
+  institution: string;
+  status: string;
+  facts: EducationDegreeFact[];
+};
+
+export type EducationCertifications = {
+  title: string;
+  situation: string;
+  progress: string;
+  inProgress: string;
+  inProgressDesc: string;
+};
+
+export type Certificate = {
+  name: string;
+  issuer: string;
+  issued: string;
+  link: string;
+};
 
 export type BuildSrcSet = (extension: string) => string;
 
