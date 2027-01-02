@@ -32,12 +32,12 @@ export const details = [
 export const why = [
   {
     place: "Why Dublin",
-    motive: "I wanna  go to Dublin because I want to grow my skills of work, idioms and learn how to survive in another coutrye. I'm moving in may 2027 on a Stamp 2, studying while I put down roots, and I'm looking for a place to stay for the long run, not for one season.",
+    motive: "I wanna  go to Dublin because I want to grow my skills of work, idioms and learn how to survive in another country. I'm moving in May 2027 on a Stamp 2, studying while I put down roots, and I'm looking for a place to stay for the long run, not for one season.",
   }
 ];
 
 export const whyDetails = [
-  "Moving may 2027",
+  "Moving May 2027",
   "Stamp 2",
   "Open to employment permit sponsorship",
 ];
@@ -65,11 +65,11 @@ export const aboutWhyLinksItems = [
 
 export const howIWork = {
   title: "How I work",
-  how: "Four habits thet keep me standing since 2023",
+  how: "Four habits that keep me standing since 2023",
   habits: [
     {
-      habitName: "planing",
-      habitDesc: "First I like to plan what I will do, to keep the sistem safety and folow the original idea everytime",
+      habitName: "Planning",
+      habitDesc: "First I like to plan what I will do, to keep the system safety and follow the original idea every time",
       why: "Because, by doing this, I am able to give my absolute best",
     },
     {
@@ -80,7 +80,7 @@ export const howIWork = {
     {
       habitName: "Review my own diff first",
       habitDesc: "Before anyone else reviews my code, I read every file I changed. Nothing ships that I haven't checked myself",
-      why: "n practice: no stray console.logs, test scripts or commented-out code in my pull requests, and each one stays inside its feature",
+      why: "In practice: no stray console.logs, test scripts or commented-out code in my pull requests, and each one stays inside its feature",
     },
     {
       habitName: "Write code the next developer can read",
